@@ -1,0 +1,39 @@
+name: Reader feedback
+description: Help improve The Daily Signal
+title: "Reader feedback: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping shape the briefing. This will be a **public GitHub issue**.
+        Please don't include personal, private, or sensitive information.
+  - type: input
+    id: edition
+    attributes:
+      label: Edition date (if applicable)
+      placeholder: YYYY-MM-DD
+    validations:
+      required: false
+  - type: textarea
+    id: useful
+    attributes:
+      label: What was useful?
+      description: Which part helped you understand the news?
+      placeholder: Share a detail or section that worked for you.
+    validations:
+      required: false
+  - type: textarea
+    id: improve
+    attributes:
+      label: What could be better?
+      description: Tell us what felt unclear, too long, or missing.
+      placeholder: Your feedback helps us improve the next edition.
+    validations:
+      required: false
+  - type: textarea
+    id: topics
+    attributes:
+      label: What should we cover?
+      description: Suggest a topic, question, or connection worth explaining.
+    validations:
+      required: false

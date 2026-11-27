@@ -1,0 +1,1 @@
+window.DAILY_SIGNAL_EDITIONS = [];
