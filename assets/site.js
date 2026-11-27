@@ -60,11 +60,19 @@
     const details = document.createElement("p");
     details.textContent = `${formatDate(latest.date)} · ${latest.readingMinutes} min read`;
 
+    const link = document.createElement("a");
+    link.className = "button button-primary";
+    link.href = latest.href;
+    link.setAttribute("aria-label", `Read ${latest.title}`);
+    link.append(document.createTextNode("Read this edition"));
+
+    const arrow = document.createElement("span");
+    arrow.setAttribute("aria-hidden", "true");
+    arrow.textContent = "→";
+    link.append(arrow);
+
     content.append(label, title, details);
-    latestContainer.replaceChildren(
-      content,
-      createEditionLink(latest, "button button-primary"),
-    );
+    latestContainer.replaceChildren(content, link);
   }
 
   const archiveContainer = document.querySelector("[data-archive-list]");
