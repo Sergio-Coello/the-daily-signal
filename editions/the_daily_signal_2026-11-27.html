@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#17201d">
+    <meta name="description" content="The November 27, 2026 Daily Signal briefing: market rebound, Tokyo inflation, bitcoin ETF flows, AI export controls, and Ukraine.">
+    <title>The Daily Signal — November 27, 2026</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #17201d;
+        --paper: #f4f3ed;
+        --surface: #fbfaf6;
+        --line: #d7d9d0;
+        --muted: #68716b;
+        --signal: #c9f16a;
+        --serif: Georgia, "Times New Roman", serif;
+        --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--sans);
+        -webkit-font-smoothing: antialiased;
+      }
+      a { color: inherit; }
+      a:focus-visible { outline: 3px solid #6c8c27; outline-offset: 4px; }
+      .skip-link {
+        position: absolute;
+        top: 0.75rem;
+        left: 0.75rem;
+        z-index: 3;
+        padding: 0.7rem 1rem;
+        transform: translateY(-160%);
+        background: var(--signal);
+        color: var(--ink);
+        font-weight: 700;
+      }
+      .skip-link:focus { transform: translateY(0); }
+      .masthead {
+        min-height: 76px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1.5rem;
+        padding: 1rem max(6vw, calc((100vw - 1120px) / 2));
+        background: var(--ink);
+        color: var(--surface);
+      }
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.7rem;
+        color: inherit;
+        text-decoration: none;
+      }
+      .brand-mark {
+        width: 36px;
+        height: 36px;
+        display: grid;
+        place-items: center;
+        border: 1px solid rgba(251, 250, 246, 0.48);
+        border-radius: 50%;
+        font-family: var(--serif);
+        font-size: 0.8rem;
+        letter-spacing: -0.08em;
+      }
+      .brand-name {
+        font-size: 0.62rem;
+        font-weight: 800;
+        letter-spacing: 0.14em;
+        line-height: 1.15;
+      }
+      .masthead a.back-home {
+        color: rgba(251, 250, 246, 0.78);
+        font-size: 0.75rem;
+        text-decoration: none;
+      }
+      .masthead a.back-home:hover { color: var(--signal); }
+      .issue-shell {
+        width: min(100% - 2.5rem, 960px);
+        margin: 0 auto;
+      }
+      .issue-intro {
+        padding: 4.3rem 0 2.8rem;
+        border-bottom: 1px solid var(--line);
+      }
+      .eyebrow {
+        margin: 0 0 1rem;
+        color: var(--muted);
+        font-size: 0.62rem;
+        font-weight: 800;
+        letter-spacing: 0.15em;
+      }
+      h1, h2, h3 { font-family: var(--serif); font-weight: 400; }
+      .issue-intro h1 {
+        max-width: 800px;
+        margin: 0;
+        font-size: clamp(2.8rem, 7vw, 5.6rem);
+        letter-spacing: -0.065em;
+        line-height: 0.98;
+      }
+      .issue-intro h1 em { color: #708d2e; font-weight: 400; }
+      .dek {
+        max-width: 720px;
+        margin: 1.4rem 0 0;
+        color: #4e5852;
+        font-size: clamp(1rem, 1.6vw, 1.14rem);
+        line-height: 1.75;
+      }
+      .issue-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.65rem 1.4rem;
+        margin-top: 1.6rem;
+        color: var(--muted);
+        font-size: 0.61rem;
+        font-weight: 800;
+        letter-spacing: 0.11em;
+      }
+      .overview {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(250px, 0.78fr);
+        gap: 2rem;
+        margin: 2rem 0;
+        padding: 1.6rem;
+        background: var(--ink);
+        color: var(--surface);
+      }
+      .overview h2 {
+        margin: 0 0 0.8rem;
+        color: var(--signal);
+        font-size: 1.4rem;
+        letter-spacing: -0.035em;
+      }
+      .overview p {
+        margin: 0;
+        color: rgba(251, 250, 246, 0.82);
+        font-size: 0.88rem;
+        line-height: 1.75;
+      }
+      .snapshot {
+        padding-left: 1.5rem;
+        border-left: 1px solid rgba(251, 250, 246, 0.24);
+      }
+      .snapshot h2 {
+        color: var(--surface);
+        font-family: var(--sans);
+        font-size: 0.64rem;
+        font-weight: 800;
+        letter-spacing: 0.13em;
+      }
+      .snapshot-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.8rem 1rem;
+      }
+      .snapshot-item strong {
+        display: block;
+        color: var(--signal);
+        font-size: 1.13rem;
+        font-weight: 650;
+      }
+      .snapshot-item span {
+        display: block;
+        margin-top: 0.2rem;
+        color: rgba(251, 250, 246, 0.66);
+        font-size: 0.65rem;
+      }
+      .snapshot-note {
+        margin-top: 0.9rem !important;
+        color: rgba(251, 250, 246, 0.55) !important;
+        font-size: 0.62rem !important;
+      }
+      .section-nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.55rem;
+        padding: 0.4rem 0 2.2rem;
+      }
+      .section-nav a {
+        padding: 0.58rem 0.8rem;
+        border: 1px solid var(--line);
+        color: #4e5852;
+        font-size: 0.65rem;
+        font-weight: 750;
+        text-decoration: none;
+      }
+      .section-nav a:hover { border-color: var(--ink); color: var(--ink); }
+      .news-section { padding: 0 0 2.3rem; }
+      .section-heading {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 1rem;
+        padding-bottom: 0.9rem;
+        border-bottom: 1px solid var(--ink);
+      }
+      .section-heading .eyebrow { margin: 0; }
+      .section-heading h2 {
+        margin: 0.2rem 0 0;
+        font-size: 2rem;
+        letter-spacing: -0.045em;
+      }
+      .section-index {
+        color: #748e38;
+        font-size: 0.67rem;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+      }
+      .story {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 155px;
+        gap: 1.5rem;
+        padding: 1.5rem 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .story h3 {
+        margin: 0.45rem 0 0.65rem;
+        font-size: clamp(1.55rem, 3vw, 2rem);
+        letter-spacing: -0.04em;
+        line-height: 1.12;
+      }
+      .story-tag {
+        color: #6e843a;
+        font-size: 0.59rem;
+        font-weight: 850;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+      .story-summary, .why-matters, .story details p {
+        max-width: 700px;
+        color: #47514b;
+        font-size: 0.88rem;
+        line-height: 1.75;
+      }
+      .story-summary { margin: 0; }
+      .why-matters {
+        margin: 0.95rem 0 0;
+        padding-left: 0.9rem;
+        border-left: 2px solid #9bbd4c;
+      }
+      .why-matters strong { color: var(--ink); }
+      .story details { margin-top: 0.8rem; }
+      .story details summary {
+        width: fit-content;
+        color: var(--ink);
+        cursor: pointer;
+        font-size: 0.74rem;
+        font-weight: 750;
+      }
+      .story details p { margin: 0.6rem 0 0; }
+      .sources {
+        align-self: start;
+        padding: 0.1rem 0 0 1rem;
+        border-left: 1px solid var(--line);
+      }
+      .sources h4 {
+        margin: 0 0 0.55rem;
+        color: var(--muted);
+        font-size: 0.57rem;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+      }
+      .sources a {
+        display: block;
+        margin: 0.5rem 0;
+        font-size: 0.68rem;
+        line-height: 1.45;
+        text-decoration-color: #9caa8c;
+        text-underline-offset: 2px;
+      }
+      .sources a:hover { color: #536b22; }
+      .source-date {
+        display: block;
+        margin-top: 0.1rem;
+        color: var(--muted);
+        font-size: 0.57rem;
+      }
+      .watch-box {
+        margin: 0.7rem 0 3rem;
+        padding: 1.5rem;
+        background: #e9ebe3;
+      }
+      .watch-box h2 {
+        margin: 0 0 1rem;
+        font-size: 1.8rem;
+        letter-spacing: -0.04em;
+      }
+      .watch-list {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1rem;
+      }
+      .watch-item {
+        padding-top: 0.75rem;
+        border-top: 1px solid #c9cdc1;
+      }
+      .watch-item time, .watch-item .watch-time {
+        color: #6e843a;
+        font-size: 0.59rem;
+        font-weight: 850;
+        letter-spacing: 0.11em;
+      }
+      .watch-item p {
+        margin: 0.45rem 0 0;
+        color: #4e5852;
+        font-size: 0.77rem;
+        line-height: 1.65;
+      }
+      .issue-footer {
+        display: flex;
+        justify-content: space-between;
+        gap: 1.2rem;
+        padding: 1.2rem 0 2rem;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 0.66rem;
+      }
+      .issue-footer a { color: var(--ink); font-weight: 700; }
+      .disclaimer { max-width: 670px; line-height: 1.6; }
+      @media (max-width: 720px) {
+        .masthead { padding-inline: 1.2rem; }
+        .issue-intro { padding-top: 3.2rem; }
+        .overview { grid-template-columns: minmax(0, 1fr); gap: 1.2rem; }
+        .snapshot { padding: 1rem 0 0; border-top: 1px solid rgba(251, 250, 246, 0.24); border-left: 0; }
+        .story { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+        .sources { padding: 0.8rem 0 0; border-top: 1px solid var(--line); border-left: 0; }
+        .sources a { display: inline-block; margin-right: 1rem; }
+      }
+      @media (max-width: 520px) {
+        .issue-shell { width: min(100% - 2rem, 960px); }
+        .watch-list { grid-template-columns: minmax(0, 1fr); }
+        .issue-footer { flex-direction: column; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="masthead">
+      <a class="brand" href="../index.html" aria-label="The Daily Signal home">
+        <span class="brand-mark" aria-hidden="true">DS</span>
+        <span class="brand-name">THE DAILY<br>SIGNAL</span>
+      </a>
+      <a class="back-home" href="../archive.html">All editions <span aria-hidden="true">→</span></a>
+    </header>
+
+    <main id="main" class="issue-shell">
+      <header class="issue-intro">
+        <p class="eyebrow">FRIDAY, NOVEMBER 27, 2026 · DAILY BRIEFING</p>
+        <h1>Markets rebound.<br><em>The questions remain.</em></h1>
+        <p class="dek">A holiday-thinned rally offers relief from a rough month, but AI valuations still have investors on edge. Tokyo inflation is accelerating, bitcoin ETF outflows have reached a record for November, and Ukraine is bracing for another possible strike.</p>
+        <div class="issue-meta">
+          <span>ABOUT 9 MINUTES</span>
+          <span>SOURCES CHECKED: 27 NOV</span>
+          <span>5 STORIES · 3 SECTIONS</span>
+        </div>
+      </header>
+
+      <section class="overview" aria-labelledby="overview-title">
+        <div>
+          <h2 id="overview-title">The day in brief</h2>
+          <p>Markets staged a broad Friday recovery after several weeks of AI-related volatility, though the monthly picture remains weak. Tokyo’s core inflation quickened to 2.9% year over year. U.S. spot bitcoin ETFs have seen a record monthly outflow so far, while export-control uncertainty is now affecting reported AI-server shipments in Southeast Asia. In Ukraine, President Volodymyr Zelenskyy warned of another possible Russian mass strike.</p>
+        </div>
+        <aside class="snapshot" aria-label="Market snapshot reported by Reuters">
+          <h2>MARKET SNAPSHOT · REUTERS, 10:26 CET</h2>
+          <div class="snapshot-grid">
+            <div class="snapshot-item"><strong>+2.8%</strong><span>Nasdaq futures</span></div>
+            <div class="snapshot-item"><strong>+2.0%</strong><span>S&amp;P 500 futures</span></div>
+            <div class="snapshot-item"><strong>+2.1%</strong><span>Nikkei</span></div>
+            <div class="snapshot-item"><strong>+1.9%</strong><span>Asia ex-Japan shares</span></div>
+          </div>
+          <p class="snapshot-note">As reported at 10:26 CET on Nov 27; not live quotes. Reuters also reported European shares up 1% at that time.</p>
+        </aside>
+      </section>
+
+      <nav class="section-nav" aria-label="Edition sections">
+        <a href="#markets">01 · MARKETS</a>
+        <a href="#crypto">02 · CRYPTO</a>
+        <a href="#ai-world">03 · AI &amp; WORLD</a>
+        <a href="#watch">WHAT TO WATCH</a>
+      </nav>
+
+      <section class="news-section" id="markets" aria-labelledby="markets-title">
+        <div class="section-heading">
+          <div><p class="eyebrow">01 / ECONOMY &amp; INVESTING</p><h2 id="markets-title">Markets</h2></div>
+          <span class="section-index">02 STORIES</span>
+        </div>
+
+        <article class="story">
+          <div>
+            <span class="story-tag">Equities · AI</span>
+            <h3>Stocks bounce, but the AI valuation debate is still unresolved</h3>
+            <p class="story-summary">U.S. futures and major Asian and European markets rose on Friday after a volatile month. Reuters reported Nasdaq futures up 2.8% and S&amp;P 500 futures up 2.0% at 10:26 CET; the Nikkei was up 2.1%. The same report said the MSCI all-world index was still down 5% for November and the Nasdaq 100 remained roughly 20% below its October record as of Wednesday.</p>
+            <p class="why-matters"><strong>Why it matters:</strong> A sharp daily rebound does not settle whether AI-linked valuations are supported by future earnings. Friday’s holiday-thinned trading is a reason to treat the move as a snapshot, not proof the correction is over.</p>
+            <details>
+              <summary>Read the context</summary>
+              <p>Reuters tied the earlier volatility to investor doubts about the returns on very large AI investments. The same report described Friday’s gains alongside those continuing concerns. Index and futures figures refer to different instruments and market hours; they are not directly interchangeable or live prices.</p>
+            </details>
+          </div>
+          <aside class="sources" aria-label="Sources">
+            <h4>Sources</h4>
+            <a href="https://finance.yahoo.com/markets/articles/shares-footing-bruising-month-dollar-020059656.html" target="_blank" rel="noopener noreferrer">Reuters via Yahoo Finance<span class="source-date">27 Nov · 10:26 CET</span></a>
+          </aside>
+        </article>
+
+        <article class="story">
+          <div>
+            <span class="story-tag">Japan · Inflation</span>
+            <h3>Tokyo inflation accelerates to a 16-month high</h3>
+            <p class="story-summary">Core consumer prices in Tokyo’s 23 wards rose 2.9% year over year in November, up from 2.6% in October and the fastest pace in 16 months. The measure excludes fresh food but includes energy; Jiji Press reported that electricity and gas costs rose after subsidies ended.</p>
+            <p class="why-matters"><strong>Why it matters:</strong> Tokyo’s data is an early signal, not the nationwide inflation result. It adds to the case for attention on the Bank of Japan’s next policy decision, but it does not guarantee a rate move.</p>
+            <details>
+              <summary>Read the context</summary>
+              <p>Japan’s Statistics Bureau published the Tokyo 23-ward November preliminary release on Nov 27. Reuters described Tokyo inflation as a leading indicator of nationwide trends. The Bank of Japan has scheduled its next monetary policy meeting for Dec 17–18; its decision will depend on the full set of data and the policy committee’s assessment.</p>
+            </details>
+          </div>
+          <aside class="sources" aria-label="Sources">
+            <h4>Sources</h4>
+            <a href="https://jen.jiji.com/business/economy/2026112700380/" target="_blank" rel="noopener noreferrer">Jiji Press<span class="source-date">27 Nov</span></a>
+            <a href="https://www.stat.go.jp/data/cpi/sokuhou/tsuki/index-t.html" target="_blank" rel="noopener noreferrer">Japan Statistics Bureau<span class="source-date">Official release · 27 Nov</span></a>
+            <a href="https://finance.yahoo.com/economy/policy/articles/core-inflation-japans-capital-accelerates-234240875.html" target="_blank" rel="noopener noreferrer">Reuters via Yahoo Finance<span class="source-date">27 Nov</span></a>
+          </aside>
+        </article>
+      </section>
+
+      <section class="news-section" id="crypto" aria-labelledby="crypto-title">
+        <div class="section-heading">
+          <div><p class="eyebrow">02 / DIGITAL ASSETS</p><h2 id="crypto-title">Crypto</h2></div>
+          <span class="section-index">01 STORY</span>
+        </div>
+
+        <article class="story">
+          <div>
+            <span class="story-tag">Bitcoin · Funds</span>
+            <h3>Bitcoin ETF outflows set a November record—with the month unfinished</h3>
+            <p class="story-summary">U.S. spot bitcoin ETFs recorded about $5.39 billion in net outflows through Nov 25, according to SoSoValue data cited by CoinDesk. That exceeds the previous monthly record cited in the report. Farside’s table shows a further $453 million net outflow on Nov 25, the last full U.S. trading session before Thanksgiving.</p>
+            <p class="why-matters"><strong>Why it matters:</strong> ETF flows show activity in one investment channel, not the whole bitcoin market. The figure is a month-to-date total, not a final November result, and should not be read as a standalone forecast for prices.</p>
+            <details>
+              <summary>Read the context</summary>
+              <p>CoinDesk reported that the $5.39 billion figure was already larger than the prior monthly outflow record, but November had not ended. Redemptions and creations can reflect portfolio rebalancing as well as broader sentiment. The available data here runs through Nov 25; no current bitcoin price is included because it changes continuously.</p>
+            </details>
+          </div>
+          <aside class="sources" aria-label="Sources">
+            <h4>Sources</h4>
+            <a href="https://www.coindesk.com/daybook-us/2026/11/26/bitcoin-etfs-are-bleeding-cash-and-the-fed-is-unlikely-to-help" target="_blank" rel="noopener noreferrer">CoinDesk<span class="source-date">26 Nov · data through 25 Nov</span></a>
+            <a href="https://farside.co.uk/btc/" target="_blank" rel="noopener noreferrer">Farside Investors<span class="source-date">Daily ETF flow table</span></a>
+          </aside>
+        </article>
+      </section>
+
+      <section class="news-section" id="ai-world" aria-labelledby="ai-world-title">
+        <div class="section-heading">
+          <div><p class="eyebrow">03 / TECHNOLOGY &amp; GLOBAL AFFAIRS</p><h2 id="ai-world-title">AI &amp; World</h2></div>
+          <span class="section-index">02 STORIES</span>
+        </div>
+
+        <article class="story">
+          <div>
+            <span class="story-tag">AI infrastructure · Export controls</span>
+            <h3>Reported Nvidia server pause puts Southeast Asia’s AI supply chain in focus</h3>
+            <p class="story-summary">Reuters, citing a Financial Times report, said Nvidia had told manufacturing partners to stop shipping servers containing its chips to Malaysia, Singapore, Thailand, and Indonesia. The reports link the pause to new U.S. export-licensing requirements for advanced chips. The duration and scope remain unclear.</p>
+            <p class="why-matters"><strong>Why it matters:</strong> AI access depends on where high-end compute can be delivered and operated. If the reported pause lasts, it could complicate data-centre plans in the region. For now, this is a report attributed to people familiar with the matter—not a confirmed Nvidia announcement.</p>
+            <details>
+              <summary>Read the context</summary>
+              <p>The Reuters account relays the Financial Times reporting and says manufacturing partners were told to hold orders while compliance requirements were assessed. Treat the operational details as reported, not settled policy: the public reports do not establish how long the pause will last or whether all orders are affected.</p>
+            </details>
+          </div>
+          <aside class="sources" aria-label="Sources">
+            <h4>Sources</h4>
+            <a href="https://www.marketscreener.com/news/nvidia-halts-chip-shipments-to-southeast-asia-ft-reports-ce7851d8dc8ff220" target="_blank" rel="noopener noreferrer">Reuters via MarketScreener<span class="source-date">26 Nov · cites Financial Times</span></a>
+            <a href="https://www.taipeitimes.com/News/biz/archives/2026/11/27/2003868455" target="_blank" rel="noopener noreferrer">Taipei Times<span class="source-date">27 Nov · cites Financial Times</span></a>
+          </aside>
+        </article>
+
+        <article class="story">
+          <div>
+            <span class="story-tag">Ukraine · Security</span>
+            <h3>Zelenskyy warns of another possible Russian mass strike</h3>
+            <p class="story-summary">Ukraine’s president said his government had information that Russia was preparing another large strike in the coming days. Separately, Kyiv’s mayor said an overnight ballistic-missile attack wounded seven people and hit a shopping centre and two other buildings. Russia said it targeted drone-related sites in the city.</p>
+            <p class="why-matters"><strong>Why it matters:</strong> The warning signals continued risk to civilians and infrastructure, but it is not confirmation that another attack will happen. The reported overnight damage and the warning are attributed to Ukrainian officials; Russia’s stated target is also attributed.</p>
+            <details>
+              <summary>Read the context</summary>
+              <p>The report also describes ongoing diplomatic efforts and debate among EU leaders over financial support for Ukraine. Those tracks continue alongside military escalation; neither should be treated as evidence that a settlement is imminent.</p>
+            </details>
+          </div>
+          <aside class="sources" aria-label="Sources">
+            <h4>Sources</h4>
+            <a href="https://www.aljazeera.com/news/2026/11/27/zelenskyy-warns-of-major-russian-attack-as-trump-urges-putin-to-pull-back" target="_blank" rel="noopener noreferrer">Al Jazeera, with Reuters<span class="source-date">27 Nov</span></a>
+          </aside>
+        </article>
+      </section>
+
+      <section class="watch-box" id="watch" aria-labelledby="watch-title">
+        <p class="eyebrow">NEXT UP</p>
+        <h2 id="watch-title">What to watch</h2>
+        <div class="watch-list">
+          <div class="watch-item">
+            <time datetime="2026-12-17">17–18 DEC</time>
+            <p>The Bank of Japan’s scheduled policy meeting; see whether the latest inflation data changes the debate.</p>
+          </div>
+          <div class="watch-item">
+            <span class="watch-time">THROUGH 30 NOV</span>
+            <p>U.S. spot bitcoin ETF flows can still change before November’s full-month total is known.</p>
+          </div>
+          <div class="watch-item">
+            <span class="watch-time">COMING DAYS</span>
+            <p>Any follow-up to Zelenskyy’s warning about a possible further Russian strike.</p>
+          </div>
+        </div>
+      </section>
+
+      <footer class="issue-footer">
+        <p class="disclaimer">Market figures are time-stamped snapshots, not live data or investment advice. Developing stories and claims are attributed to their sources. This is an early website edition; tell us what was useful through the public feedback link on the site.</p>
+        <a href="../archive.html">Back to the archive ↑</a>
+      </footer>
+    </main>
+  </body>
+</html>
