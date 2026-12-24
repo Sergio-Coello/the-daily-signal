@@ -38,7 +38,7 @@ jobs:
         run: |
           copilot \
             --model auto \
-            --max-ai-credits 12 \
+            --max-ai-credits 30 \
             --silent \
             --no-color \
             --no-auto-update \
