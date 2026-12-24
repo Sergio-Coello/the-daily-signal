@@ -80,18 +80,28 @@ if (typeof title !== "string" || title.trim().length === 0) {
 }
 const html = await readFile(editionPath, "utf8");
 const headings = [...html.matchAll(/<h1\b[^>]*>[\s\S]*?<\/h1>/gi)];
-if (headings.length !== 1) {
-  throw new Error(`${editionPath} must contain exactly one h1 heading.`);
-}
+if (headings.length > 1) throw new Error(`${editionPath} must not contain multiple h1 headings.`);
 
 const escapedTitle = title
   .replace(/&/g, "&amp;")
   .replace(/</g, "&lt;")
   .replace(/>/g, "&gt;");
-const normalizedHtml = html.replace(
-  /(<h1\b[^>]*>)[\s\S]*?(<\/h1>)/i,
-  (_heading, openingTag, closingTag) => `${openingTag}${escapedTitle}${closingTag}`,
-);
+let normalizedHtml;
+if (headings.length === 1) {
+  normalizedHtml = html.replace(
+    /(<h1\b[^>]*>)[\s\S]*?(<\/h1>)/i,
+    (_heading, openingTag, closingTag) => `${openingTag}${escapedTitle}${closingTag}`,
+  );
+} else {
+  const intro = /<(?:section|header)\b[^>]*class=["'][^"']*\bissue-intro\b[^"']*["'][^>]*>/i.exec(html);
+  const main = intro ?? /<main\b[^>]*>/i.exec(html);
+  const body = main ?? /<body\b[^>]*>/i.exec(html);
+  if (!body) throw new Error(`${editionPath} has no body or main element for its required h1 heading.`);
+  const openingTag = intro ? "" : "<header class=\"issue-intro\">";
+  const closingTag = intro ? "" : "</header>";
+  const insertionPoint = body.index + body[0].length;
+  normalizedHtml = `${html.slice(0, insertionPoint)}\n${openingTag}<h1>${escapedTitle}</h1>${closingTag}${html.slice(insertionPoint)}`;
+}
 if (normalizedHtml !== html) {
   await writeFile(editionPath, normalizedHtml, "utf8");
   console.log("Synchronized the new edition heading with its registry title.");
