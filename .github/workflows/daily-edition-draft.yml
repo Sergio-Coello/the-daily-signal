@@ -48,10 +48,7 @@ jobs:
             --allow-tool='read(index.html)' \
             --allow-tool='read(archive.html)' \
             --allow-tool='read(editions/**)' \
-            --allow-tool="write(editions/the_daily_signal_${{ steps.research.outputs.edition_date }}.html)" \
-            --allow-tool='write(assets/editions.js)' \
-            --allow-tool='write(index.html)' \
-            --allow-tool='write(archive.html)' \
+            --allow-tool=write \
             --prompt "$(cat .github/prompts/daily-edition.md)"
       - name: Confirm Copilot generated an edition
         if: steps.research.outputs.skip != 'true'
