@@ -60,7 +60,7 @@ if (/^(?:deleted file mode|old mode|new mode|rename from|copy from)\b/m.test(pat
   throw new Error("Patch contains an unsupported file operation.");
 }
 
-for (const args of [["apply", "--check", "-"], ["apply", "-"]]) {
+for (const args of [["apply", "--recount", "--check", "-"], ["apply", "--recount", "-"]]) {
   const result = spawnSync("git", args, { input: patch, encoding: "utf8" });
   if (result.status !== 0) {
     const reason = result.error?.message ?? result.stderr;
