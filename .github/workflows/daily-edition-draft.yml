@@ -1,0 +1,78 @@
+name: Daily edition draft
+
+on:
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  copilot-requests: write
+
+concurrency:
+  group: daily-edition-draft
+  cancel-in-progress: false
+
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Collect current research leads
+        id: research
+        run: node tools/collect-research.mjs
+      - name: Install GitHub Copilot CLI
+        if: steps.research.outputs.skip != 'true'
+        run: npm install --global @github/copilot
+      - name: Draft an edition with Copilot
+        if: steps.research.outputs.skip != 'true'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          copilot \
+            --model auto \
+            --max-ai-credits 12 \
+            --silent \
+            --no-color \
+            --no-auto-update \
+            --available-tools read write \
+            --allow-tool='read(EDITORIAL.md)' \
+            --allow-tool='read(.automation/research.md)' \
+            --allow-tool='read(assets/editions.js)' \
+            --allow-tool='read(index.html)' \
+            --allow-tool='read(archive.html)' \
+            --allow-tool='read(editions/**)' \
+            --allow-tool="write(editions/the_daily_signal_${{ steps.research.outputs.edition_date }}.html)" \
+            --allow-tool='write(assets/editions.js)' \
+            --allow-tool='write(index.html)' \
+            --allow-tool='write(archive.html)' \
+            --prompt "$(cat .github/prompts/daily-edition.md)"
+      - name: Validate the proposed edition
+        if: steps.research.outputs.skip != 'true'
+        run: node tools/validate-editions.mjs
+      - name: Open a draft pull request
+        if: steps.research.outputs.skip != 'true'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          add-paths: |
+            editions/the_daily_signal_${{ steps.research.outputs.edition_date }}.html
+            assets/editions.js
+            index.html
+            archive.html
+          branch: automation/daily-edition-${{ steps.research.outputs.edition_date }}
+          delete-branch: true
+          draft: true
+          title: "Draft Daily Signal edition · ${{ steps.research.outputs.edition_date }}"
+          commit-message: "Draft Daily Signal edition for ${{ steps.research.outputs.edition_date }}"
+          body: |
+            This was prepared by GitHub Copilot from recent RSS discovery leads.
+
+            Before marking ready or merging, verify every claim and source link against the original reporting. RSS summaries can be incomplete or wrong. This PR is not approved for publication until an editor reviews it.

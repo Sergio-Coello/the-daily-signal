@@ -47,18 +47,28 @@
   const latestContainer = document.querySelector("[data-latest-edition]");
   if (latestContainer && sortedEditions.length > 0) {
     const latest = sortedEditions[0];
+    const today = new Date().toISOString().slice(0, 10);
+    const ageInDays = Math.max(
+      0,
+      (Date.parse(`${today}T00:00:00Z`) -
+        Date.parse(`${latest.date}T00:00:00Z`)) /
+        86_400_000,
+    );
     const content = document.createElement("div");
     content.className = "latest-published";
 
     const label = document.createElement("span");
     label.className = "status-label";
-    label.textContent = "LATEST EDITION";
+    label.textContent = ageInDays === 0 ? "PUBLISHED TODAY" : "MOST RECENT EDITION";
 
     const title = document.createElement("h3");
     title.textContent = latest.title;
 
     const details = document.createElement("p");
-    details.textContent = `${formatDate(latest.date)} · ${latest.readingMinutes} min read`;
+    const age = ageInDays === 0
+      ? "today"
+      : `${ageInDays} day${ageInDays === 1 ? "" : "s"} ago`;
+    details.textContent = `${formatDate(latest.date)} · ${latest.readingMinutes} min read · ${age}`;
 
     const link = document.createElement("a");
     link.className = "button button-primary";
