@@ -42,14 +42,20 @@ jobs:
             --silent \
             --no-color \
             --no-auto-update \
+            --available-tools='view' \
             --allow-tool='read(EDITORIAL.md)' \
             --allow-tool='read(.automation/research.md)' \
             --allow-tool='read(assets/editions.js)' \
             --allow-tool='read(index.html)' \
             --allow-tool='read(archive.html)' \
             --allow-tool='read(editions/**)' \
-            --allow-tool=write \
-            --prompt "$(cat .github/prompts/daily-edition.md)"
+            --prompt "$(cat .github/prompts/daily-edition.md)" \
+            > "$RUNNER_TEMP/daily-edition-response.txt"
+      - name: Apply the generated edition patch
+        if: steps.research.outputs.skip != 'true'
+        env:
+          EDITION_DATE: ${{ steps.research.outputs.edition_date }}
+        run: node tools/apply-copilot-patch.mjs "$RUNNER_TEMP/daily-edition-response.txt"
       - name: Confirm Copilot generated an edition
         if: steps.research.outputs.skip != 'true'
         env:
