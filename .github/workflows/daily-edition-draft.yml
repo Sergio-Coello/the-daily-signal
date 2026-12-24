@@ -64,6 +64,11 @@ jobs:
             echo "Copilot did not create today's edition file."
             exit 1
           }
+          empty_sections=$(grep -c 'class="empty-section"' "editions/the_daily_signal_${EDITION_DATE}.html" || true)
+          if [ "$empty_sections" -ge 3 ]; then
+            echo "Copilot generated an edition with no supported stories; refusing to open an empty draft PR."
+            exit 1
+          fi
           if git diff --quiet -- assets/editions.js index.html archive.html; then
             echo "Copilot did not update the edition registry and static pages."
             exit 1
