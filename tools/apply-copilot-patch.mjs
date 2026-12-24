@@ -28,7 +28,7 @@ const patch = response
   .slice(start + startMarker.length, end)
   .replace(/^\r?\n/, "")
   .replace(/\r?\n$/, "") + "\n";
-const paths = [...patch.matchAll(/^diff --git a\/([^\r\n]+) b\/([^\r\n]+)$/gm)]
+const paths = [...patch.matchAll(/^diff --git a\/([^\r\n]+) b\/([^\r\n]+)\r?$/gm)]
   .map(([, oldPath, newPath]) => {
     if (oldPath !== newPath) throw new Error(`Renames are not allowed: ${oldPath} -> ${newPath}`);
     return newPath;
@@ -43,7 +43,11 @@ const expectedPaths = [
 if (paths.length !== expectedPaths.length ||
     new Set(paths).size !== expectedPaths.length ||
     expectedPaths.some((path) => !paths.includes(path))) {
-  throw new Error(`Patch must change exactly: ${expectedPaths.join(", ")}`);
+  throw new Error(
+    `Patch must change exactly: ${expectedPaths.join(", ")}. ` +
+    `Received: ${paths.join(", ") || "no Git diff headers"}. ` +
+    `Patch start: ${JSON.stringify(patch.slice(0, 180) || "(empty)")}`,
+  );
 }
 const editionPath = expectedPaths[0];
 const editionDiff = patch.split(/^diff --git /m)
