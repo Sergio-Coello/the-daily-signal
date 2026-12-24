@@ -64,10 +64,10 @@ jobs:
             echo "Copilot did not create today's edition file."
             exit 1
           }
-          git diff --quiet -- assets/editions.js index.html archive.html && {
+          if git diff --quiet -- assets/editions.js index.html archive.html; then
             echo "Copilot did not update the edition registry and static pages."
             exit 1
-          }
+          fi
       - name: Validate the proposed edition
         if: steps.research.outputs.skip != 'true'
         run: node tools/validate-editions.mjs

@@ -45,10 +45,7 @@ if (paths.length !== expectedPaths.length ||
     expectedPaths.some((path) => !paths.includes(path))) {
   throw new Error(
     `Patch must change exactly: ${expectedPaths.join(", ")}. ` +
-    `Received: ${paths.join(", ") || "no Git diff headers"}. ` +
-    `Patch start: ${JSON.stringify(patch.slice(0, 180) || "(empty)")}. ` +
-    `Response before markers: ${JSON.stringify(response.slice(0, start).trim().slice(-240))}. ` +
-    `Response after markers: ${JSON.stringify(response.slice(end + endMarker.length).trim().slice(0, 240))}`,
+    `Received: ${paths.join(", ") || "no Git diff headers"}.`,
   );
 }
 const editionPath = expectedPaths[0];
