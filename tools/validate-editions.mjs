@@ -62,13 +62,23 @@ for (const [pageName, page] of [["index.html", homepage], ["archive.html", archi
   }
 }
 
+function decodeHtmlText(value) {
+  return value.replace(/&(?:amp|lt|gt);/gi, (entity) => ({
+    "&amp;": "&",
+    "&lt;": "<",
+    "&gt;": ">",
+  })[entity.toLowerCase()]);
+}
+
 for (const edition of editions) {
   const html = await readFile(path.join(root, edition.href), "utf8");
   if (/prepared for review/i.test(html)) {
     throw new Error(`${edition.href} contains the “Prepared for review” marker and cannot be listed as published.`);
   }
   const heading = html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1];
-  const headingText = heading?.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+  const headingText = heading
+    ? decodeHtmlText(heading.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim())
+    : undefined;
   if (headingText !== edition.title) {
     throw new Error(`${edition.href} heading must match its archive title: ${edition.title}`);
   }

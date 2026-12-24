@@ -1,4 +1,4 @@
-import { readFile } from "node:fs/promises";
+import { readFile, writeFile } from "node:fs/promises";
 import { spawnSync } from "node:child_process";
 
 const responsePath = process.argv[2];
@@ -66,6 +66,35 @@ for (const args of [["apply", "--check", "-"], ["apply", "-"]]) {
     const reason = result.error?.message ?? result.stderr;
     throw new Error(`git apply ${args.includes("--check") ? "check" : ""} failed: ${reason}`);
   }
+}
+
+const registry = await readFile("assets/editions.js", "utf8");
+const entry = registry.match(
+  new RegExp(`\\{\\s*date:\\s*"${editionDate}",\\s*title:\\s*("(?:\\\\.|[^"\\\\])*")`),
+);
+if (!entry) throw new Error(`Could not find the ${editionDate} entry title in assets/editions.js.`);
+
+const title = JSON.parse(entry[1]);
+if (typeof title !== "string" || title.trim().length === 0) {
+  throw new Error(`The ${editionDate} edition needs a non-empty title.`);
+}
+const html = await readFile(editionPath, "utf8");
+const headings = [...html.matchAll(/<h1\b[^>]*>[\s\S]*?<\/h1>/gi)];
+if (headings.length !== 1) {
+  throw new Error(`${editionPath} must contain exactly one h1 heading.`);
+}
+
+const escapedTitle = title
+  .replace(/&/g, "&amp;")
+  .replace(/</g, "&lt;")
+  .replace(/>/g, "&gt;");
+const normalizedHtml = html.replace(
+  /(<h1\b[^>]*>)[\s\S]*?(<\/h1>)/i,
+  (_heading, openingTag, closingTag) => `${openingTag}${escapedTitle}${closingTag}`,
+);
+if (normalizedHtml !== html) {
+  await writeFile(editionPath, normalizedHtml, "utf8");
+  console.log("Synchronized the new edition heading with its registry title.");
 }
 
 console.log(`Applied Copilot patch to ${expectedPaths.length} approved paths.`);
