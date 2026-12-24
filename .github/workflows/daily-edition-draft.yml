@@ -42,6 +42,7 @@ jobs:
             --silent \
             --no-color \
             --no-auto-update \
+            --available-tools='view,edit,create' \\
             --available-tools read write \
             --allow-tool='read(EDITORIAL.md)' \
             --allow-tool='read(.automation/research.md)' \
