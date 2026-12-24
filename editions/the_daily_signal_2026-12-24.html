@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#17201d">
+    <meta name="description" content="The December 24, 2026 Daily Signal briefing explains why today's RSS leads did not provide enough detail for a story.">
+    <title>The Daily Signal — December 24, 2026</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #17201d;
+        --paper: #f4f3ed;
+        --surface: #fbfaf6;
+        --line: #d7d9d0;
+        --muted: #68716b;
+        --signal: #c9f16a;
+        --serif: Georgia, "Times New Roman", serif;
+        --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--sans);
+        -webkit-font-smoothing: antialiased;
+      }
+      a { color: inherit; }
+      a:focus-visible { outline: 3px solid #6c8c27; outline-offset: 4px; }
+      .skip-link {
+        position: absolute;
+        top: 0.75rem;
+        left: 0.75rem;
+        z-index: 3;
+        padding: 0.7rem 1rem;
+        transform: translateY(-160%);
+        background: var(--signal);
+        color: var(--ink);
+        font-weight: 700;
+      }
+      .skip-link:focus { transform: translateY(0); }
+      .masthead {
+        min-height: 76px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1.5rem;
+        padding: 1rem max(6vw, calc((100vw - 1120px) / 2));
+        background: var(--ink);
+        color: var(--surface);
+      }
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.7rem;
+        color: inherit;
+        text-decoration: none;
+      }
+      .brand-mark {
+        width: 36px;
+        height: 36px;
+        display: grid;
+        place-items: center;
+        border: 1px solid rgba(251, 250, 246, 0.48);
+        border-radius: 50%;
+        font-family: var(--serif);
+        font-size: 0.8rem;
+        letter-spacing: -0.08em;
+      }
+      .brand-name {
+        font-size: 0.62rem;
+        font-weight: 800;
+        letter-spacing: 0.14em;
+        line-height: 1.15;
+      }
+      .masthead a.back-home {
+        color: rgba(251, 250, 246, 0.78);
+        font-size: 0.75rem;
+        text-decoration: none;
+      }
+      .masthead a.back-home:hover { color: var(--signal); }
+      .issue-shell {
+        width: min(100% - 2.5rem, 960px);
+        margin: 0 auto;
+      }
+      .issue-intro {
+        padding: 4.3rem 0 2.8rem;
+        border-bottom: 1px solid var(--line);
+      }
+      .eyebrow {
+        margin: 0 0 1rem;
+        color: var(--muted);
+        font-size: 0.62rem;
+        font-weight: 800;
+        letter-spacing: 0.15em;
+      }
+      h1, h2 { font-family: var(--serif); font-weight: 400; }
+      .issue-intro h1 {
+        max-width: 800px;
+        margin: 0;
+        font-size: clamp(2.8rem, 7vw, 5.6rem);
+        letter-spacing: -0.065em;
+        line-height: 0.98;
+      }
+      .dek {
+        max-width: 720px;
+        margin: 1.4rem 0 0;
+        color: #4e5852;
+        font-size: clamp(1rem, 1.6vw, 1.14rem);
+        line-height: 1.75;
+      }
+      .issue-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.65rem 1.4rem;
+        margin-top: 1.6rem;
+        color: var(--muted);
+        font-size: 0.61rem;
+        font-weight: 800;
+        letter-spacing: 0.11em;
+      }
+      .verification-note {
+        margin: 1.4rem 0 0;
+        padding: 0.9rem 1rem;
+        border-left: 3px solid #9bbd4c;
+        background: #e9ebe3;
+        font-size: 0.82rem;
+        font-weight: 700;
+        line-height: 1.6;
+      }
+      .overview {
+        margin: 2rem 0;
+        padding: 1.6rem;
+        background: var(--ink);
+        color: var(--surface);
+      }
+      .overview h2 {
+        margin: 0 0 0.8rem;
+        color: var(--signal);
+        font-size: 1.4rem;
+        letter-spacing: -0.035em;
+      }
+      .overview p {
+        margin: 0;
+        color: rgba(251, 250, 246, 0.82);
+        font-size: 0.88rem;
+        line-height: 1.75;
+      }
+      .section-nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.55rem;
+        padding: 0.4rem 0 2.2rem;
+      }
+      .section-nav a {
+        padding: 0.58rem 0.8rem;
+        border: 1px solid var(--line);
+        color: #4e5852;
+        font-size: 0.65rem;
+        font-weight: 750;
+        text-decoration: none;
+      }
+      .section-nav a:hover { border-color: var(--ink); color: var(--ink); }
+      .news-section { padding: 0 0 2.3rem; }
+      .section-heading {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 1rem;
+        padding-bottom: 0.9rem;
+        border-bottom: 1px solid var(--ink);
+      }
+      .section-heading .eyebrow { margin: 0; }
+      .section-heading h2 {
+        margin: 0.2rem 0 0;
+        font-size: 2rem;
+        letter-spacing: -0.045em;
+      }
+      .section-index {
+        color: #748e38;
+        font-size: 0.67rem;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+      }
+      .empty-section {
+        margin: 0;
+        padding: 1.25rem 0;
+        border-bottom: 1px solid var(--line);
+        color: #47514b;
+        font-size: 0.88rem;
+        line-height: 1.75;
+      }
+      .issue-footer {
+        display: flex;
+        justify-content: space-between;
+        gap: 1.2rem;
+        padding: 1.2rem 0 2rem;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 0.66rem;
+      }
+      .issue-footer p { max-width: 670px; margin: 0; line-height: 1.6; }
+      .issue-footer a { color: var(--ink); font-weight: 700; }
+      @media (max-width: 720px) {
+        .masthead { padding-inline: 1.2rem; }
+        .issue-intro { padding-top: 3.2rem; }
+      }
+      @media (max-width: 520px) {
+        .issue-shell { width: min(100% - 2rem, 960px); }
+        .issue-footer { flex-direction: column; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="masthead">
+      <a class="brand" href="../index.html" aria-label="The Daily Signal home">
+        <span class="brand-mark" aria-hidden="true">DS</span>
+        <span class="brand-name">THE DAILY<br>SIGNAL</span>
+      </a>
+      <a class="back-home" href="../archive.html">All editions <span aria-hidden="true">→</span></a>
+    </header>
+
+    <main id="main" class="issue-shell">
+      <header class="issue-intro">
+        <p class="eyebrow">DECEMBER 24, 2026 · DAILY BRIEFING</p>
+        <h1>When the leads aren't enough.</h1>
+        <p class="dek">Today's supplied RSS summaries mostly repeat their headlines, without enough reporting detail to support a concise, sourced account. Rather than turn those headlines into facts, this edition leaves the story sections empty.</p>
+        <p class="verification-note" role="note">This edition is based on RSS leads and has not been independently verified. The leads are discovery material, not confirmation.</p>
+        <div class="issue-meta">
+          <span>24 DECEMBER 2026</span>
+          <span>SOURCE: GOOGLE NEWS RSS LEADS</span>
+          <span>NO STORIES SELECTED</span>
+        </div>
+      </header>
+
+      <section class="overview" aria-labelledby="overview-title">
+        <div>
+          <h2 id="overview-title">The day in brief</h2>
+          <p>The supplied leads cover markets, crypto, and AI and world news. Their summaries do not provide enough supporting detail to establish what happened or explain its significance; no item met the threshold for inclusion. No market snapshot or “What to watch” item is included.</p>
+        </div>
+      </section>
+
+      <nav class="section-nav" aria-label="Edition sections">
+        <a href="#markets">01 · MARKETS</a>
+        <a href="#crypto">02 · CRYPTO</a>
+        <a href="#ai-world">03 · AI &amp; WORLD</a>
+      </nav>
+
+      <section class="news-section" id="markets" aria-labelledby="markets-title">
+        <div class="section-heading">
+          <div><p class="eyebrow">01 / ECONOMY &amp; INVESTING</p><h2 id="markets-title">Markets</h2></div>
+          <span class="section-index">NO STORIES SELECTED</span>
+        </div>
+        <p class="empty-section">The supplied summaries did not provide enough detail for a sourced account.</p>
+      </section>
+
+      <section class="news-section" id="crypto" aria-labelledby="crypto-title">
+        <div class="section-heading">
+          <div><p class="eyebrow">02 / DIGITAL ASSETS</p><h2 id="crypto-title">Crypto</h2></div>
+          <span class="section-index">NO STORIES SELECTED</span>
+        </div>
+        <p class="empty-section">The supplied summaries did not provide enough detail for a sourced account.</p>
+      </section>
+
+      <section class="news-section" id="ai-world" aria-labelledby="ai-world-title">
+        <div class="section-heading">
+          <div><p class="eyebrow">03 / TECHNOLOGY &amp; GLOBAL AFFAIRS</p><h2 id="ai-world-title">AI &amp; World</h2></div>
+          <span class="section-index">NO STORIES SELECTED</span>
+        </div>
+        <p class="empty-section">The supplied summaries did not provide enough detail for a sourced account.</p>
+      </section>
+
+      <footer class="issue-footer">
+        <p>RSS leads are unverified discovery material. No investment advice is provided. Share feedback through the site's <a href="https://github.com/Sergio-Coello/the-daily-signal/issues/new?template=reader-feedback.yml" target="_blank" rel="noopener noreferrer">public feedback link</a>; please do not include personal information.</p>
+        <a href="../archive.html">Back to the archive ↑</a>
+      </footer>
+    </main>
+  </body>
+</html>
