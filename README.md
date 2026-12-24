@@ -14,7 +14,7 @@ GitHub Pages serves the site from the root of the `main` branch. The custom doma
 
 The **Daily edition draft** workflow runs every day at 06:00 UTC and can also be started manually from the GitHub Actions tab. It collects recent Google News RSS leads for Markets, Crypto, and AI & World, then asks GitHub Copilot CLI to prepare a candidate edition and open a **draft pull request**. The pull request is the review gate: nothing reaches the live site until an editor verifies the sources and merges it.
 
-The workflow uses the repository's built-in `GITHUB_TOKEN` for Copilot CLI and the repository owner’s Copilot seat. It does not use a Gemini or other model-provider API key. Each run is capped at 12 Copilot AI credits; this still counts against whatever Copilot usage or credits the owner’s plan provides. The workflow needs Actions enabled and a Copilot plan that permits Copilot CLI requests in Actions.
+The workflow uses the repository's built-in `GITHUB_TOKEN` for Copilot CLI and the repository owner’s Copilot seat. It does not use a Gemini or other model-provider API key. Each run is capped at 30 Copilot AI credits, the minimum allowed by the CLI; this still counts against whatever Copilot usage or credits the owner’s plan provides. The workflow needs Actions enabled and a Copilot plan that permits Copilot CLI requests in Actions.
 
 RSS items are discovery leads, not verified reporting. Copilot is instructed to use only the supplied summaries and links, avoid filling section quotas, and label uncertainty. An editor must open the original source links, check the claims and dates, and request changes or close the PR if the reporting does not support the draft. The site must never publish an unchecked AI draft.
 
