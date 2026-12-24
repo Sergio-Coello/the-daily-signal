@@ -42,7 +42,6 @@ jobs:
             --silent \
             --no-color \
             --no-auto-update \
-            --available-tools read write \
             --allow-tool='read(EDITORIAL.md)' \
             --allow-tool='read(.automation/research.md)' \
             --allow-tool='read(assets/editions.js)' \
@@ -54,6 +53,19 @@ jobs:
             --allow-tool='write(index.html)' \
             --allow-tool='write(archive.html)' \
             --prompt "$(cat .github/prompts/daily-edition.md)"
+      - name: Confirm Copilot generated an edition
+        if: steps.research.outputs.skip != 'true'
+        env:
+          EDITION_DATE: ${{ steps.research.outputs.edition_date }}
+        run: |
+          test -f "editions/the_daily_signal_${EDITION_DATE}.html" || {
+            echo "Copilot did not create today's edition file."
+            exit 1
+          }
+          git diff --quiet -- assets/editions.js index.html archive.html && {
+            echo "Copilot did not update the edition registry and static pages."
+            exit 1
+          }
       - name: Validate the proposed edition
         if: steps.research.outputs.skip != 'true'
         run: node tools/validate-editions.mjs

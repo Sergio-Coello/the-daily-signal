@@ -50,6 +50,36 @@ function plainText(value, maxLength = 420) {
     .slice(0, maxLength);
 }
 
+function htmlMeta(html, key) {
+  const escaped = key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const match = html.match(new RegExp(
+    `<meta\\b(?=[^>]*(?:name|property)=["']${escaped}["'])[^>]*content=["']([^"']+)["'][^>]*>` ,
+    "i",
+  )) ?? html.match(new RegExp(
+    `<meta\\b(?=[^>]*content=["']([^"']+)["'])[^>]*(?:name|property)=["']${escaped}["'][^>]*>`,
+    "i",
+  ));
+  return match ? plainText(match[1], 1200) : "";
+}
+
+async function fetchPageContext(link) {
+  try {
+    const response = await fetch(link, {
+      headers: { "user-agent": "TheDailySignalResearchBot/1.0 (+https://github.com/Sergio-Coello/the-daily-signal)" },
+      redirect: "follow",
+      signal: AbortSignal.timeout(8_000),
+    });
+    if (!response.ok || !response.url.startsWith("https://")) return null;
+    const html = (await response.text()).slice(0, 250_000);
+    const description = htmlMeta(html, "og:description") || htmlMeta(html, "description");
+    const title = htmlMeta(html, "og:title") || htmlMeta(html, "twitter:title");
+    return description || title ? { pageTitle: title, pageDescription: description, resolvedLink: response.url } : null;
+  } catch (error) {
+    console.warn(`Could not enrich ${link}: ${error.message}`);
+    return null;
+  }
+}
+
 async function collectLane(lane) {
   const url = new URL("https://news.google.com/rss/search");
   url.searchParams.set("q", lane.query);
@@ -80,7 +110,11 @@ async function collectLane(lane) {
     if (stories.length === 8) break;
   }
 
-  return { ...lane, stories };
+  const enriched = await Promise.all(stories.map(async (story) => ({
+    ...story,
+    ...(await fetchPageContext(story.link)),
+  })));
+  return { ...lane, stories: enriched };
 }
 
 const results = await Promise.allSettled(lanes.map(collectLane));
@@ -115,6 +149,11 @@ for (const lane of collected) {
       `- Published: ${story.published}`,
       `- Link: ${story.link}`,
       `- RSS summary: ${story.description || "No summary supplied."}`,
+      `- Page title: ${story.pageTitle || "Unavailable."}`,
+      `- Page description: ${story.pageDescription || "Unavailable."}`,
+      ...(story.resolvedLink && story.resolvedLink !== story.link
+        ? [`- Resolved publisher URL: ${story.resolvedLink}`]
+        : []),
       "",
     );
   }
